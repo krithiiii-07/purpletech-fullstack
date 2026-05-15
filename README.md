@@ -1,4 +1,4 @@
-# PurpleTech — Full Stack Setup Guide
+# PurpleTech Full Stack Website
 
 ```
 purpletech/
@@ -20,92 +20,43 @@ purpletech/
 ├── vite.config.js
 └── .env.example
 ```
+A modern full-stack business website built with React, Node.js, Express, and MongoDB.  
+This project includes a responsive frontend, backend API, and cloud database integration.
 
----
+## Live Demo
+Frontend: https://purpletech-fullstack.vercel.app  
+Backend API: https://purpletech-fullstack.onrender.com  
 
-## Step 1 — Frontend (React/Vite)
+## Features
+- Responsive UI design
+- Contact form with validation
+- Backend API integration
+- MongoDB database storage
+- Admin dashboard
+- Dark/light theme toggle
+- Fully deployed online
 
+## Tech Stack
+- Frontend: React, Vite, CSS
+- Backend: Node.js, Express.js
+- Database: MongoDB Atlas
+- Deployment: Vercel, Render
+
+## Installation
+
+### Frontend
 ```bash
-npm create vite@latest . -- --template react
-npm install react-router-dom react-hot-toast
-```
+npm install
+npm run dev
 
-Copy the 4 src/ files into your project's src/ folder.
-Copy vite.config.js into the project root.
-Clear src/index.css completely.
-
----
-
-## Step 2 — Backend (Express + MongoDB)
-
-```bash
+## Backend
 cd server
 npm install
-cp .env.example .env
-```
+npm run dev
+Environment Variables
 
-Edit server/.env:
-```
-MONGO_URI=mongodb+srv://<user>:<password>@cluster0.xxxxx.mongodb.net/purpletech?retryWrites=true&w=majority
+Create .env inside server:
+
+MONGO_URI=your_mongodb_connection_string
 PORT=5000
 CLIENT_URL=http://localhost:5173
-```
-
-Get a free MongoDB Atlas cluster at https://cloud.mongodb.com
-
----
-
-## Step 3 — Run both servers
-
-Terminal 1 — Backend:
-```bash
-cd server
-npm run dev
-```
-Should print:
-```
-MongoDB connected
-Server running on http://localhost:5000
-```
-
-Terminal 2 — Frontend:
-```bash
-npm run dev
-```
-Open http://localhost:5173
-
----
-
-## API Endpoints
-
-| Method | URL                               | Description                |
-|--------|-----------------------------------|----------------------------|
-| POST   | /api/contact                      | Save a new enquiry         |
-| GET    | /api/contact/getContactInfo       | Fetch all enquiries        |
-
-POST /api/contact body:
-```json
-{ "fullName": "Priya Sharma", "email": "priya@co.com", "description": "Need a React Native app." }
-```
-
-GET /api/contact/getContactInfo response:
-```json
-{ "success": true, "count": 1, "data": [ { "_id": "...", "fullName": "...", "email": "...", "description": "...", "createdAt": "..." } ] }
-```
-
----
-
-## Routes
-
-| URL     | Page                        |
-|---------|-----------------------------|
-| /       | Landing page                |
-| /admin  | Admin dashboard (no login)  |
-
----
-
-## Production deployment
-
-Set VITE_API_URL in your frontend host (Vercel/Netlify) to your hosted
-backend URL (e.g. https://purpletech-api.onrender.com).
-The Vite proxy only works in local development.
